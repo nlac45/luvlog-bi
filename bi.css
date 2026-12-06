@@ -1,10 +1,12 @@
-/* 테마 색: 러브로그 테마에 맞게 바꿔도 돼요 */
-:root{--pri:#800000;--ink:#222;--body:#555;--muted:#999;--line:#eee;--card:#fafafa;color-scheme:light}
+/* 색: --blk 왼쪽 색 블록 · --pri 포인트 색 (캐릭터마다 바꿔도 돼요) */
+:root{--blk:#9d496a;--pri:#800000;--ink:#222;--body:#555;--muted:#999;--line:#eee;--card:#fafafa;color-scheme:light}
 html,body{margin:0;background:transparent}
 body{padding:2px 0 8px;font-family:'Noto Sans KR',system-ui,sans-serif}
 .bip{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start;color:var(--ink,#222);font-size:14px;line-height:1.6}
-.bip-l{position:relative;align-self:stretch;min-height:600px;background:url(images/brush.svg) left top/150px 100% no-repeat}
-.bip-full{position:absolute;top:0;bottom:0;left:110px;right:0;width:calc(100% - 110px);height:100%;object-fit:contain;object-position:center bottom}
+.bip-l{position:relative;align-self:stretch;min-height:600px}
+/* 왼쪽 색 블록 (색은 맨 위 --blk) */
+.bip-l::before{content:"";position:absolute;left:0;top:0;bottom:0;width:58%;background:var(--blk)}
+.bip-full{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:62% bottom}
 .bip-cat{margin:0 0 10px;font-size:10px;letter-spacing:.2em;color:var(--muted,#999)}
 .bip-top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 14px;margin-bottom:16px}
 .bip-nm{margin:0;font-size:34px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
