@@ -1,6 +1,6 @@
 /* ── 「Bi」 포스터 목록 (러브로그 커스텀 CSS 칸에 넣기) ── */
 
-/* 1. 카드 길이 늘리기 (기본 3/4 → 2/3) */
+/* 1. 카드 길이 늘리기 (기본 3/4 → 2/3) — 사진도 카드 전체를 채움 */
 .pf-list[data-cat="Bi"] .pf-it {
   aspect-ratio: 2 / 3;
 }
@@ -12,7 +12,7 @@
   border-radius: 0 !important;
 }
 
-/* 3. 표지 아래로 서서히 하얘지게 (이름 글씨는 그 위에) */
+/* 3. 사진은 아래쪽에서만 서서히 하얘지게 */
 .pf-list[data-cat="Bi"] .pf-th {
   z-index: 0;
   overflow: hidden;
@@ -23,11 +23,25 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(255,255,255,0) 45%, rgba(255,255,255,.7) 75%, #fff 100%);
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 62%, rgba(255,255,255,.6) 84%, #fff 100%);
+}
+
+/* 4. 글 부분도 키우기 */
+.pf-list[data-cat="Bi"] .pf-mt {
+  padding: 60px 18px 18px;
+}
+.pf-list[data-cat="Bi"] .pf-mt b {
+  font-size: 19px;
+}
+.pf-list[data-cat="Bi"] .pf-ln {
+  font-size: 13.5px;
+}
+.pf-list[data-cat="Bi"] .pf-tg em {
+  font-size: 12px;
 }
 
 @media (max-width: 640px) {
-  .pf-list[data-cat="Bi"] .pf-th::before {
-    background: linear-gradient(to bottom, rgba(255,255,255,0) 40%, rgba(255,255,255,.7) 72%, #fff 100%);
-  }
+  .pf-list[data-cat="Bi"] .pf-mt { padding: 44px 12px 12px; }
+  .pf-list[data-cat="Bi"] .pf-mt b { font-size: 16px; }
+  .pf-list[data-cat="Bi"] .pf-ln { font-size: 12px; }
 }
