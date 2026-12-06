@@ -20,8 +20,7 @@
   background: center top / cover no-repeat;
 }
 /* 글마다 한 줄씩: "/글주소끝"을 실제 글 주소 끝부분으로 */
-.pf-list[data-cat="Bi"] .pf-it[href$="/글주소끝1"] .pf-th::after { background-image: url("https://nlac45.github.io/luvlog-bi/images/cover-1.webp"); }
-.pf-list[data-cat="Bi"] .pf-it[href$="/글주소끝2"] .pf-th::after { background-image: url("표지 이미지 주소 2"); }
+.pf-list[data-cat="Bi"] .pf-it[href$="/261206-1"] .pf-th::after { background-image: url("https://nlac45.github.io/luvlog-bi/images/cover-1.webp"); }
 
 /* 3. 표지 아래로 서서히 하얘지게 */
 .pf-list[data-cat="Bi"] .pf-th::before {
