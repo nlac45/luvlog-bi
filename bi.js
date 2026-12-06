@@ -1,8 +1,8 @@
 (function () {
-  // 1) 러브로그 글에 높이 알려 주기 (iframe 자동 높이)
+  // 1) 러브로그 글에 높이 알려 주기 (러브로그가 lvEmbedH 를 받아 iframe 높이를 맞춤)
   function report() {
     var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
-    if (window.parent !== window) window.parent.postMessage({ bipH: h }, '*');
+    if (window.parent !== window) window.parent.postMessage({ lvEmbedH: h }, '*');
   }
   if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
   window.addEventListener('load', report);

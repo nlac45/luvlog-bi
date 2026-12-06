@@ -7,22 +7,11 @@
   border-radius: 0 !important;
 }
 
-/* 2. 표지 칸 준비 + 글마다 표지 지정 */
+/* 2. 표지 아래로 서서히 하얘지게 */
 .pf-list[data-cat="Bi"] .pf-th {
   position: relative;
   overflow: hidden;
 }
-.pf-list[data-cat="Bi"] .pf-th::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: center top / cover no-repeat;
-}
-/* 글마다 한 줄씩: "/글주소끝"을 실제 글 주소 끝부분으로 */
-.pf-list[data-cat="Bi"] .pf-it[href$="/261206-1"] .pf-th::after { background-image: url("https://nlac45.github.io/luvlog-bi/images/cover-1.webp"); }
-
-/* 3. 표지 아래로 서서히 하얘지게 */
 .pf-list[data-cat="Bi"] .pf-th::before {
   content: "";
   position: absolute;
