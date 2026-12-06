@@ -1,0 +1,35 @@
+(function () {
+  // 1) 러브로그 글에 높이 알려 주기 (iframe 자동 높이)
+  function report() {
+    var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if (window.parent !== window) window.parent.postMessage({ bipH: h }, '*');
+  }
+  if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
+  window.addEventListener('load', report);
+
+  // 2) 외관(+선택한 의상) 프롬프트 복사
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.bip-cp');
+    if (!b) return;
+    var r = b.closest('.bip');
+    var c = r.querySelector('.bip-th input:checked');
+    var n = c ? c.parentNode.getAttribute('data-n') : '0';
+    var s = r.querySelector('.bip-pa').value;
+    r.querySelectorAll('.bip-po').forEach(function (p) {
+      if (n !== '0' && p.getAttribute('data-n') === n) s += '\n\n' + p.value;
+    });
+    b.dataset.o = b.dataset.o || b.innerHTML;
+    var done = function () {
+      b.innerHTML = '복사됨 ✓';
+      setTimeout(function () { b.innerHTML = b.dataset.o; }, 1500);
+    };
+    var fallback = function () {
+      var t = document.createElement('textarea');
+      t.value = s; t.style.position = 'absolute'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      document.execCommand('copy'); t.remove(); done();
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, fallback);
+    else fallback();
+  });
+})();

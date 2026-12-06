@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>앨리스 애플턴</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="bi.css">
+</head>
+<body>
+<div class="bip">
+
+<!-- 왼쪽: 전신 (PC만) · data-n 번호 = 의상 번호 -->
+<div class="bip-l">
+  <span class="bip-vt">ALICE APPLETON — PROFILE</span>
+  <img class="bip-full bip-sw" data-n="0" src="images/alice-full-0.png" alt="">
+  <img class="bip-full bip-sw" data-n="1" src="images/alice-full-1.png" alt="">
+  <img class="bip-full bip-sw" data-n="2" src="images/alice-full-2.png" alt="">
+</div>
+
+<!-- 오른쪽: 정보 -->
+<div class="bip-r">
+  <p class="bip-cat">CHARACTER · CHAR</p>
+  <h2 class="bip-nm">앨리스 애플턴<small>ALICE APPLETON</small></h2>
+  <p class="bip-ln">달콤한 하루를 구워 드립니다</p>
+  <img class="bip-head bip-sw" data-n="0" src="images/alice-head-0.png" alt="">
+  <img class="bip-head bip-sw" data-n="1" src="images/alice-head-1.png" alt="">
+  <img class="bip-head bip-sw" data-n="2" src="images/alice-head-2.png" alt="">
+  <blockquote class="bip-q">"오늘 디저트는 두 개 먹어도 되는 날이야!"</blockquote>
+
+  <dl class="bip-info">
+    <div><dt>나이</dt><dd>25세</dd></div>
+    <div><dt>키</dt><dd>162cm</dd></div>
+    <div><dt>생일</dt><dd>4월 5일</dd></div>
+    <div><dt>소속</dt><dd>카페 몽실</dd></div>
+  </dl>
+
+  <div class="bip-row">
+    <span class="bip-k">KEYWORD</span>
+    <p class="bip-kw"><span><em>#</em>해맑음</span><span><em>#</em>애교</span><span><em>#</em>눈물많음</span><span><em>#</em>먹보</span></p>
+  </div>
+
+  <!-- 프롬프트: 첫 칸 = 외관, 나머지 = 의상(data-n 번호) -->
+  <div class="bip-row">
+    <span class="bip-k">PROMPT</span>
+    <div>
+<textarea class="bip-pr bip-pa" readonly>외관 프롬프트를 여기에 넣으세요.</textarea>
+<textarea class="bip-pr bip-po bip-sw" data-n="1" readonly>의상1 프롬프트를 여기에 넣으세요.</textarea>
+<textarea class="bip-pr bip-po bip-sw" data-n="2" readonly>의상2 프롬프트를 여기에 넣으세요.</textarea>
+    </div>
+  </div>
+
+  <div class="bip-foot">
+    <a class="bip-tab" href="페어 리스트 주소" target="_top">페어 리스트 →</a>
+    <button type="button" class="bip-cp"><span class="a">⧉ 외관 프롬프트 복사</span><span class="b">⧉ 외관 + 의상 프롬프트 복사</span></button>
+    <!-- 의상 썸네일: name은 글마다 다르게 -->
+    <div class="bip-faces">
+      <label class="bip-th" data-n="0"><input type="radio" name="bip-alice" checked><img src="images/alice-thumb-0.png" alt=""><span>기본</span></label>
+      <label class="bip-th" data-n="1"><input type="radio" name="bip-alice"><img src="images/alice-thumb-1.png" alt=""><span>의상1</span></label>
+      <label class="bip-th" data-n="2"><input type="radio" name="bip-alice"><img src="images/alice-thumb-2.png" alt=""><span>의상2</span></label>
+    </div>
+  </div>
+</div>
+</div>
+<script src="bi.js"></script>
+</body>
+</html>
