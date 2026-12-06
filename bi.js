@@ -29,7 +29,11 @@
     var b = e.target.closest('.bip-cp');
     if (!b) return;
     var r = b.closest('.bip');
-    var s = r.querySelector('.bip-pa').value.trim();
+    // 외관: 고른 의상 전용 외관 칸이 있으면 그것, 없으면 기본 외관
+    var c = r.querySelector('.bip-th input:checked');
+    var n = c ? c.parentNode.getAttribute('data-n') : '0';
+    var pa = r.querySelector('.bip-pa[data-n="' + n + '"]') || r.querySelector('.bip-pa:not([data-n])');
+    var s = pa.value.trim();
     var o = outfit(r);
     if (o) s += '\n\n' + o;
     b.dataset.o = b.dataset.o || b.innerHTML;

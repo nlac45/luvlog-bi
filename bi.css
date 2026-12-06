@@ -16,10 +16,11 @@ body{padding:2px 0 8px;font-family:'Noto Sans KR',system-ui,sans-serif}
 .bip-ln:before{content:"";display:inline-block;width:20px;height:1px;margin-right:10px;background:currentColor;opacity:.5;vertical-align:middle}
 .bip-head{display:block;width:100%;height:auto;max-height:320px;object-fit:cover;object-position:center;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 .bip-q{margin:6px 0 24px;padding:2px 0 2px 10px;border-left:2px solid var(--line,#ddd);font-size:11px;color:var(--muted,#888)}
-.bip-info{display:grid;grid-template-columns:repeat(4,1fr);gap:0 14px;margin:0;padding-top:10px;border-top:1px solid var(--ink,#222)}
+.bip-info{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 14px;margin:0;padding-top:10px;border-top:1px solid var(--ink,#222)}
 .bip-info div{padding:8px 0;border-bottom:1px solid var(--line,#eee)}
 .bip-info dt{font-size:10px;color:var(--pri,#800000)}
 .bip-info dd{margin:2px 0 0;font-size:13px}
+.bip-bar{display:inline-block;width:5.5em;height:1em;background:var(--ink,#222);vertical-align:-.15em}
 .bip-row{display:grid;grid-template-columns:80px 1fr;gap:10px;align-items:start;margin-top:22px}
 .bip-row[hidden]{display:none}
 .bip-k{padding-top:2px;font-size:10px;letter-spacing:.2em;color:var(--muted,#999)}
@@ -54,6 +55,16 @@ body{padding:2px 0 8px;font-family:'Noto Sans KR',system-ui,sans-serif}
 .bip:has(.bip-th[data-n="6"] input:checked) .bip-sw[data-n="6"],
 .bip:has(.bip-th[data-n="7"] input:checked) .bip-sw[data-n="7"]{display:block}
 .bip-po:empty{display:none !important}
+/* 의상 전용 외관 칸이 있으면 기본 외관 칸은 숨기기 */
+.bip:has(.bip-th[data-n="0"] input:checked):has(.bip-pa[data-n="0"]) .bip-pa:not([data-n]),
+.bip:has(.bip-th[data-n="1"] input:checked):has(.bip-pa[data-n="1"]) .bip-pa:not([data-n]),
+.bip:has(.bip-th[data-n="2"] input:checked):has(.bip-pa[data-n="2"]) .bip-pa:not([data-n]),
+.bip:has(.bip-th[data-n="3"] input:checked):has(.bip-pa[data-n="3"]) .bip-pa:not([data-n]),
+.bip:has(.bip-th[data-n="4"] input:checked):has(.bip-pa[data-n="4"]) .bip-pa:not([data-n]),
+.bip:has(.bip-th[data-n="5"] input:checked):has(.bip-pa[data-n="5"]) .bip-pa:not([data-n]),
+.bip:has(.bip-th[data-n="6"] input:checked):has(.bip-pa[data-n="6"]) .bip-pa:not([data-n]),
+.bip:has(.bip-th[data-n="7"] input:checked):has(.bip-pa[data-n="7"]) .bip-pa:not([data-n]){display:none}
+.bip-pa+.bip-pa{margin-top:0}
 .bip:has(.bip-th input:checked) .bip-sw{display:none}
 .bip:has(.bip-th[data-n="0"] input:checked) img.bip-sw[data-n="0"],
 .bip:has(.bip-th[data-n="1"] input:checked) .bip-sw[data-n="1"],
@@ -65,6 +76,6 @@ body{padding:2px 0 8px;font-family:'Noto Sans KR',system-ui,sans-serif}
 .bip-l{display:none}
 .bip-nm{font-size:26px}
 .bip-top{margin-bottom:12px}
-.bip-info{grid-template-columns:repeat(2,1fr)}
+.bip-info{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
 .bip-row{grid-template-columns:1fr;gap:6px}
 }
