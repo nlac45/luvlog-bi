@@ -20,9 +20,9 @@
 6. 러브로그 글에 `luvlog-post.html` 내용을 붙이고 주소의 `alice.html`을 캐릭터 파일 이름으로 바꾸기
 
 ## 이미지 이름 규칙 (alice 예시)
-- 전신: `images/alice-full-0.png` (0 = 기본, 1·2… = 의상)
-- 두상: `images/alice-head-0.png`
-- 썸네일: `images/alice-thumb-0.png`
+- 전신: `images/alice-full-0.webp` (0 = 기본, 1~4 = 의상1~4 · png·jpg·webp 다 됨)
+- 두상: `images/alice-head-0.webp`
+- 썸네일: `images/alice-thumb-0.webp`
 
 ## 목록 표지
 러브로그는 글 본문의 첫 번째 `<img>`를 목록 표지로 써요. 그래서 `luvlog-post.html` 맨 위에 숨긴 표지 이미지 한 줄을 넣어 둠 → 글마다 이미지 주소만 바꾸기.

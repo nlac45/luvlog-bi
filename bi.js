@@ -7,17 +7,31 @@
   if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
   window.addEventListener('load', report);
 
-  // 2) 외관(+선택한 의상) 프롬프트 복사
+  // 지금 고른 의상의 프롬프트 (비어 있으면 '')
+  function outfit(r) {
+    var c = r.querySelector('.bip-th input:checked');
+    var n = c ? c.parentNode.getAttribute('data-n') : '0';
+    var o = '';
+    r.querySelectorAll('.bip-po').forEach(function (p) {
+      if (p.getAttribute('data-n') === n) o = p.value.trim();
+    });
+    return o;
+  }
+  // 복사 버튼 글자: 의상 프롬프트가 있으면 「외관 + 의상」
+  function label() {
+    document.querySelectorAll('.bip').forEach(function (r) { r.classList.toggle('bip-o', !!outfit(r)); });
+  }
+  document.addEventListener('change', label);
+  label();
+
+  // 2) 외관(+고른 의상) 프롬프트 복사
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.bip-cp');
     if (!b) return;
     var r = b.closest('.bip');
-    var c = r.querySelector('.bip-th input:checked');
-    var n = c ? c.parentNode.getAttribute('data-n') : '0';
-    var s = r.querySelector('.bip-pa').value;
-    r.querySelectorAll('.bip-po').forEach(function (p) {
-      if (n !== '0' && p.getAttribute('data-n') === n) s += '\n\n' + p.value;
-    });
+    var s = r.querySelector('.bip-pa').value.trim();
+    var o = outfit(r);
+    if (o) s += '\n\n' + o;
     b.dataset.o = b.dataset.o || b.innerHTML;
     var done = function () {
       b.innerHTML = '복사됨 ✓';
