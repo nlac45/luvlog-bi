@@ -72,6 +72,15 @@ body{padding:2px 0 8px;font-family:'Noto Sans KR',system-ui,sans-serif}
 .bip:has(.bip-th[data-n="2"] input:checked) .bip-sw[data-n="2"],
 .bip:has(.bip-th[data-n="3"] input:checked) .bip-sw[data-n="3"],
 .bip:has(.bip-th[data-n="4"] input:checked) .bip-sw[data-n="4"]{display:block}
+/* 등장 모션: 색 블록이 옆에서 밀려 들어오고 → 전신이 아래에서 떠오름 */
+@keyframes bipSlide{from{transform:translateX(-101%)}to{transform:none}}
+@keyframes bipRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.bip-l{overflow:hidden}
+.bip-l::before{animation:bipSlide .8s cubic-bezier(.22,.8,.3,1) both}
+.bip-full{animation:bipRise .7s ease-out .55s both}
+/* 처음 뜬 뒤 의상 바꿀 때는 기다림 없이 짧게 */
+.bip.bip-ready .bip-full{animation-duration:.45s;animation-delay:0s}
+@media(prefers-reduced-motion:reduce){.bip-l::before,.bip-full{animation:none}}
 @media(max-width:640px){
 .bip{grid-template-columns:1fr;gap:0}
 .bip-l{display:none}

@@ -7,6 +7,11 @@
   if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
   window.addEventListener('load', report);
 
+  // 첫 등장 모션이 끝나면 의상 바꿀 때 모션을 짧게
+  setTimeout(function () {
+    document.querySelectorAll('.bip').forEach(function (r) { r.classList.add('bip-ready'); });
+  }, 1400);
+
   // 지금 고른 의상의 프롬프트 (비어 있으면 '')
   function outfit(r) {
     var c = r.querySelector('.bip-th input:checked');
