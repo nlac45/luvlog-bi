@@ -61,3 +61,6 @@
   .pf-list[data-cat="^ㅅ^"] .pf-mt b { font-size: 16px; }
   .pf-list[data-cat="^ㅅ^"] .pf-ln { font-size: 12px; }
 }
+
+/* 목록 위 태그 바: 「전체」만 남기기 (^ㅅ^ 카테고리에서만) */
+#tag-slot:has(~ #rows .pf-list[data-cat="^ㅅ^"]) .btg:not([data-btg=""]){display:none}
