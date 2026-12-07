@@ -72,4 +72,33 @@
     if (navigator.clipboard) navigator.clipboard.writeText(s).then(done, fallback);
     else fallback();
   });
+
+  // 이름 옆 두 줄: 윗줄 글자 윗선 = 이름 글자 윗선, 아랫줄 글자 밑선 = 이름 글자 밑선
+  //   글꼴마다 글자 위아래 여백이 달라서, 실제 글자 모양(잉크)을 재서 맞춘다
+  var cv = document.createElement('canvas').getContext('2d');
+  function ink(el) {
+    var t = el.textContent.trim(), cs = getComputedStyle(el);
+    cv.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var m = cv.measureText(t);
+    var mk = document.createElement('span');
+    mk.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    el.appendChild(mk);
+    var base = mk.getBoundingClientRect().bottom; mk.remove();
+    return { top: base - m.actualBoundingBoxAscent, bot: base + m.actualBoundingBoxDescent };
+  }
+  function alignName() {
+    document.querySelectorAll('.bip-top').forEach(function (top) {
+      var nm = top.querySelector('.bip-nm'), en = top.querySelector('.bip-en'), ln = top.querySelector('.bip-ln');
+      if (!nm || !en || !ln) return;
+      en.style.transform = ln.style.transform = '';
+      if (Math.abs(top.querySelector('.bip-sub').offsetTop - nm.offsetTop) > 4) return; // 줄바꿈되면 그대로
+      var a = ink(nm), b = ink(en), c = ink(ln);
+      en.style.transform = 'translateY(' + (a.top - b.top).toFixed(2) + 'px)';
+      ln.style.transform = 'translateY(' + (a.bot - c.bot).toFixed(2) + 'px)';
+    });
+  }
+  alignName();
+  window.addEventListener('load', alignName);
+  window.addEventListener('resize', alignName);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignName);
 })();
