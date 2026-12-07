@@ -7,10 +7,27 @@
   if (window.ResizeObserver) new ResizeObserver(report).observe(document.body);
   window.addEventListener('load', report);
 
-  // 첫 등장 모션이 끝나면 의상 바꿀 때 모션을 짧게
-  setTimeout(function () {
-    document.querySelectorAll('.bip').forEach(function (r) { r.classList.add('bip-ready'); });
-  }, 1400);
+  // 첫 등장 모션: 프로필이 실제로 화면에 보이고 사진까지 불러온 뒤 시작
+  var roots = document.querySelectorAll('.bip');
+  var loaded = document.readyState === 'complete';
+  function go(r) {
+    if (!r.classList.contains('bip-wait') || !loaded || !r._seen) return;
+    r.classList.remove('bip-wait');
+    r.classList.add('bip-go');
+    setTimeout(function () { r.classList.add('bip-ready'); }, 1400);
+  }
+  roots.forEach(function (r) { r.classList.add('bip-wait'); });
+  window.addEventListener('load', function () { loaded = true; roots.forEach(go); });
+  if (window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target._seen = true; io.unobserve(e.target); go(e.target); }
+      });
+    }, { threshold: 0.15 });
+    roots.forEach(function (r) { io.observe(r); });
+  } else {
+    roots.forEach(function (r) { r._seen = true; go(r); });
+  }
 
   // 지금 고른 의상의 프롬프트 (비어 있으면 '')
   function outfit(r) {
