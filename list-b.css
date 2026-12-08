@@ -110,15 +110,19 @@
 /* 목록 제목(^ㅅ^) 자리에 양 그림 */
 #list-view:has(.pf-list[data-cat="^ㅅ^"]) #v-label{display:block;width:78px;height:80px;margin:0;font-size:0;letter-spacing:0;color:transparent;background:url(https://nlac45.github.io/luvlog-bi/images/lamb.webp) left bottom/contain no-repeat}
 
-/* 카테고리 바: 글씨 크게 · 자간 좁게 · 고른 칸 옆 세로선 없애기 */
+/* 카테고리 바: 이름 LOAD·CHAR·SAVE · 간격 · 글자 크기 · 선택 밑줄/세로선 없음 */
 html body #catbar#catbar#catbar{gap:0 60px !important}
-html body #catbar#catbar#catbar a:not(.pillimg){font-size:15px !important;letter-spacing:.06em !important;text-indent:.06em !important}
+html body #catbar#catbar#catbar > a:not(.pillimg){font-size:0 !important;letter-spacing:0 !important;text-indent:0 !important}
+html body #catbar#catbar#catbar > a:not(.pillimg)::before{content:attr(data-c);display:inline !important;position:static !important;width:auto;height:auto;margin:0;border:0;background:none;transform:none;color:inherit;font-size:19px;letter-spacing:.06em;text-transform:uppercase}
+html body #catbar#catbar#catbar > a:nth-child(1):not(.pillimg)::before{content:"LOAD"}
+html body #catbar#catbar#catbar > a:nth-child(2):not(.pillimg)::before{content:"CHAR"}
+html body #catbar#catbar#catbar > a:nth-child(3):not(.pillimg)::before{content:"SAVE"}
 html body #catbar#catbar#catbar a:is(.on,:hover){border-color:transparent !important;box-shadow:none !important;text-decoration:none !important;background-image:none !important;outline:none !important}
-html body #catbar#catbar#catbar a.on::before,html body #catbar#catbar#catbar a.on::after{display:none !important}
+html body #catbar#catbar#catbar a.on::after{display:none !important}
 @media(max-width:640px){
   #list-view:has(.pf-list[data-cat="^ㅅ^"]) #v-label{width:58px;height:60px}
   html body #catbar#catbar#catbar{gap:0 28px !important}
-  html body #catbar#catbar#catbar a:not(.pillimg){font-size:13px !important}
+  html body #catbar#catbar#catbar > a:not(.pillimg)::before{font-size:15px}
 }
 
 /* 본문: B 프로필만 */
