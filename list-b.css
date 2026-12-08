@@ -1,73 +1,95 @@
-/* ── 「^ㅅ^」 목록: 카드 모양을 포스터처럼 (사진 위에 글씨) ── */
+/* ── 「^ㅅ^」 B 모드 목록: 마름모 격자 ── B 모드 커스텀 CSS 칸에 통째로 */
 
-/* 1. 카드: 세로로 길게, 테두리 없이, 모서리 둥글게 */
+/* 1. 줄: 마름모가 위아래로 엇갈리며 맞물리게 (--d = 마름모 크기) */
+.pf-list[data-cat="^ㅅ^"] {
+  --d: 210px;
+  --g: 7px;
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0 !important;
+  row-gap: 34px !important;
+  padding: 26px calc(var(--d) / 2) 0 22px;
+}
+
+/* 2. 칸: 네모 상자는 투명하게, 겹치는 부분은 클릭이 아래 칸으로 통과 */
 .pf-list[data-cat="^ㅅ^"] .pf-it {
   position: relative;
   display: block;
-  aspect-ratio: 2 / 3;
+  flex: none;
+  width: var(--d);
+  height: var(--d);
+  margin-right: calc(var(--d) / -2 + var(--g));
   border: 0;
-  border-radius: 14px !important;
-  overflow: hidden;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+  box-shadow: none !important;
+  padding: 0;
+  transform: none !important;
+  pointer-events: none;
 }
+.pf-list[data-cat="^ㅅ^"] .pf-it:nth-child(even) { margin-top: calc(var(--d) / 2 + var(--g)); }
+.pf-list[data-cat="^ㅅ^"] .pf-it:last-child { margin-right: 0; }
 
-/* 2. 사진: 카드 전체를 채우기 */
-.pf-list[data-cat="^ㅅ^"] .pf-th {
-  position: absolute;
-  inset: 0;
-  aspect-ratio: auto;
-  z-index: 0;
-  border-radius: 0 !important;
-}
-.pf-list[data-cat="^ㅅ^"] .pf-th .pf-img {
-  border-radius: 0 !important;
-}
-
-/* 3. 사진 아래쪽만 서서히 하얘지게 */
-.pf-list[data-cat="^ㅅ^"] .pf-th::before {
+/* 3. 마름모 테두리 (포인트 색) */
+.pf-list[data-cat="^ㅅ^"] .pf-it::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(to bottom, rgba(255,255,255,0) 62%, rgba(255,255,255,.6) 84%, #fff 100%);
+  background: var(--pri);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 
-/* 4. 글씨: 사진 아래쪽 위에 흰 글씨로 */
+/* 4. 사진: 마름모 모양으로 자르기 */
+.pf-list[data-cat="^ㅅ^"] .pf-th {
+  position: absolute;
+  inset: 4px;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  background: #fff;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  pointer-events: auto;
+}
+.pf-list[data-cat="^ㅅ^"] .pf-th .pf-img,
+.pf-list[data-cat="^ㅅ^"] .pf-th img { transition: transform .35s ease; }
+.pf-list[data-cat="^ㅅ^"] .pf-it:hover .pf-th img { transform: scale(1.06); }
+
+/* 5. 이름: 위 칸은 왼쪽 위 변, 아래 칸은 왼쪽 아래 변을 따라 비스듬히 (옆 칸과 안 겹치게) */
 .pf-list[data-cat="^ㅅ^"] .pf-mt {
   position: absolute;
   left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
-  gap: 6px;
-  padding: 60px 18px 18px;
-  background: linear-gradient(transparent, rgba(10,10,20,.84));
+  top: 50%;
+  width: calc(var(--d) * .7071);
+  padding: 0 0 4px 30px;
+  background: none;
+  transform-origin: 0 0;
+  transform: rotate(-45deg) translateY(-100%);
+  pointer-events: auto;
+}
+.pf-list[data-cat="^ㅅ^"] .pf-it:nth-child(even) .pf-mt {
+  padding: 4px 0 0 30px;
+  transform: rotate(45deg);
 }
 .pf-list[data-cat="^ㅅ^"] .pf-mt b {
-  color: #fff;
-  font-size: 19px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .12em;
 }
-.pf-list[data-cat="^ㅅ^"] .pf-ln {
-  color: rgba(255,255,255,.78);
-  font-size: 13.5px;
-}
-.pf-list[data-cat="^ㅅ^"] .pf-tg em {
-  color: #fff;
-  background: rgba(255,255,255,.18);
-  font-size: 12px;
-}
+.pf-list[data-cat="^ㅅ^"] .pf-mt b::first-letter { font-size: 1.35em; color: var(--pri); }
+.pf-list[data-cat="^ㅅ^"] .pf-ln,
+.pf-list[data-cat="^ㅅ^"] .pf-tg { display: none; }
 
 @media (max-width: 640px) {
-  .pf-list[data-cat="^ㅅ^"] .pf-it { border-radius: 10px !important; }
-  .pf-list[data-cat="^ㅅ^"] .pf-mt { padding: 44px 12px 12px; }
-  .pf-list[data-cat="^ㅅ^"] .pf-mt b { font-size: 16px; }
-  .pf-list[data-cat="^ㅅ^"] .pf-ln { font-size: 12px; }
+  .pf-list[data-cat="^ㅅ^"] { --d: 150px; --g: 5px; padding: 20px calc(var(--d) / 2) 0 16px; }
+  .pf-list[data-cat="^ㅅ^"] .pf-mt b { font-size: 12.5px; }
 }
 
-/* 목록 위 태그 바: 「전체」만 남기기 (^ㅅ^ 카테고리에서만) */
+/* 목록 위 태그 바: 「전체」만 남기기 */
 #tag-slot:has(~ #rows .pf-list[data-cat="^ㅅ^"]) .btg:not([data-btg=""]){display:none}
 
-/* ── 듀얼 모드: B 모드 ── 본문은 B 프로필만 */
+/* 본문: B 프로필만 */
 .bip-fa{display:none !important}
 
 /* B 모드 목록 표지 (글마다 한 줄씩: data-id = 글 주소 끝부분) */
