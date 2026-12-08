@@ -76,6 +76,18 @@
 }
 .pf-list[data-cat="^ㅅ^"] .pf-mt b::first-letter { font-size: 30px; }
 .pf-list[data-cat="^ㅅ^"] .pf-mt b::before { content: var(--nm,""); font-size: 21px; }
+/* 5. 고르면(마우스 올림 · 누름) 이름 글씨에 포인트 색이 왼쪽부터 번짐 */
+.pf-list[data-cat="^ㅅ^"] .pf-mt b {
+  background: linear-gradient(90deg, var(--pri) 0 40%, var(--ink) 60% 100%) 100% 0 / 250% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: background-position .8s ease, filter .8s ease;
+}
+.pf-list[data-cat="^ㅅ^"] .pf-it:is(:hover, :active, :focus-visible) .pf-mt b {
+  background-position: 0 0;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--pri) 55%, transparent));
+}
 .pf-list[data-cat="^ㅅ^"] .pf-ln,
 .pf-list[data-cat="^ㅅ^"] .pf-tg { display: none; }
 
