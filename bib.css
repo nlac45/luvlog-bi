@@ -1,11 +1,11 @@
 :root{--pri:#800000;color-scheme:dark}
 @font-face{font-family:"Carrion Sanctum";src:url(fonts/carrion-sanctum.woff2) format("woff2");font-display:swap}
-html,body{margin:0;background:transparent}
+html,body{margin:0;background:#000}
 .bb{padding:54px 34px 64px;font-family:Montserrat,"Pretendard","Noto Sans KR",Arial,sans-serif;color:#f2f2f2;box-sizing:border-box}
 .bb *{box-sizing:border-box}
 
 /* 본문 장: 검은 판 + 아래로 번지는 흰 그림자 */
-.bb-card{position:relative;display:grid;grid-template-columns:61% 1fr;min-height:520px;background:#000;
+.bb-card{position:relative;display:grid;grid-template-columns:61% 1fr;min-height:520px;max-width:940px;margin:0 auto;background:#000;
   box-shadow:0 0 0 1px rgba(255,255,255,.07),0 26px 46px -18px rgba(255,255,255,.34),0 6px 22px rgba(255,255,255,.08)}
 
 /* 왼쪽 전신: 판 위로 조금 넘치게 */
