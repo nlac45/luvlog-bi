@@ -1,5 +1,12 @@
 /* ── 「^ㅅ^」 B 모드 목록: 마름모 격자 ── B 모드 커스텀 CSS 칸에 통째로 */
 
+/* 0. 목록 이름 글꼴 */
+@font-face {
+  font-family: "Carrion Sanctum";
+  src: url(https://nlac45.github.io/luvlog-bi/fonts/carrion-sanctum.woff2) format("woff2");
+  font-display: swap;
+}
+
 /* 1. 줄: 마름모가 위아래로 엇갈리며 맞물리게 (--d = 마름모 크기) */
 .pf-list[data-cat="^ㅅ^"] {
   --d: 210px;
@@ -66,16 +73,15 @@
 }
 .pf-list[data-cat="^ㅅ^"] .pf-mt b {
   color: var(--ink);
-  font-family: "Times New Roman", "Noto Serif KR", "Nanum Myeongjo", serif;
-  font-size: 21px;
-  font-weight: 500;
+  font-family: "Carrion Sanctum", "Times New Roman", "Noto Serif KR", serif;
+  font-size: 26px;
+  font-weight: 400;
   line-height: 1;
-  font-variant: small-caps;
-  letter-spacing: .03em;
+  letter-spacing: .04em;
   overflow: visible;
 }
-.pf-list[data-cat="^ㅅ^"] .pf-mt b::first-letter { font-size: 30px; }
-.pf-list[data-cat="^ㅅ^"] .pf-mt b::before { content: var(--nm,""); font-size: 21px; }
+.pf-list[data-cat="^ㅅ^"] .pf-mt b::first-letter { font-size: 34px; }
+.pf-list[data-cat="^ㅅ^"] .pf-mt b::before { content: var(--nm,""); font-size: 26px; }
 /* 5. 고르면(마우스 올림 · 누름) 이름 글씨에 포인트 색이 왼쪽부터 번짐 */
 .pf-list[data-cat="^ㅅ^"] .pf-mt b {
   background: linear-gradient(90deg, var(--pri) 0 40%, var(--ink) 60% 100%) 100% 0 / 250% 100% no-repeat;
@@ -94,8 +100,8 @@
 @media (max-width: 640px) {
   .pf-list[data-cat="^ㅅ^"] { --d: 150px; --g: 3px; row-gap: 34px !important; padding: 26px calc(var(--d) / 2) 28px 18px; }
   .pf-list[data-cat="^ㅅ^"] .pf-mt b,
-  .pf-list[data-cat="^ㅅ^"] .pf-mt b::before { font-size: 15px; }
-  .pf-list[data-cat="^ㅅ^"] .pf-mt b::first-letter { font-size: 22px; }
+  .pf-list[data-cat="^ㅅ^"] .pf-mt b::before { font-size: 19px; }
+  .pf-list[data-cat="^ㅅ^"] .pf-mt b::first-letter { font-size: 25px; }
 }
 
 /* 목록 위 태그 바: 「전체」만 남기기 */
