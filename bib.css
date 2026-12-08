@@ -1,4 +1,5 @@
 :root{--pri:#800000;color-scheme:dark}
+@font-face{font-family:"Carrion Sanctum";src:url(fonts/carrion-sanctum.woff2) format("woff2");font-display:swap}
 html,body{margin:0;background:transparent}
 .bb{padding:54px 34px 64px;font-family:Montserrat,"Pretendard","Noto Sans KR",Arial,sans-serif;color:#f2f2f2;box-sizing:border-box}
 .bb *{box-sizing:border-box}
@@ -14,21 +15,23 @@ html,body{margin:0;background:transparent}
 .bb-full.on{opacity:1;transform:none}
 
 /* 의상 번호 */
-.bb-no{position:absolute;left:4.2%;top:43%;display:flex;align-items:flex-start;gap:1px;padding-top:9px;font-weight:800;font-size:25px;line-height:1;letter-spacing:.01em}
+.bb-no{position:absolute;left:4.2%;top:43%;display:flex;align-items:flex-start;gap:2px;padding-top:10px;font-family:"Carrion Sanctum",Montserrat,sans-serif;font-weight:400;font-size:40px;line-height:1;letter-spacing:.02em;z-index:2}
 .bb-no::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;background:#f2f2f2}
-.bb-no sup{font-size:10px;font-weight:600;margin:-3px 0 0 3px;opacity:.85}
-.bb-by{position:absolute;left:4.2%;bottom:4.5%;margin:0;font-size:12.5px;font-weight:800;letter-spacing:.06em;font-style:italic}
+.bb-no sup{font-size:17px;margin:-4px 0 0 3px;opacity:.85}
+.bb-by{position:absolute;left:4.2%;bottom:4.5%;margin:0;font-family:"Carrion Sanctum",Montserrat,sans-serif;font-size:21px;letter-spacing:.05em;z-index:2;text-shadow:0 0 6px #000,0 0 2px #000}
 
-/* 오른쪽 위 */
-.bb-nav{position:absolute;top:22px;right:5%;display:flex;gap:30px;font-size:10px;font-weight:600;letter-spacing:.02em;color:#cfcfcf}
-.bb-nav .on{position:relative;color:#fff;font-weight:800}
-.bb-nav .on::after{content:"";position:absolute;left:50%;bottom:-7px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#fff}
+/* 오른쪽 위: 키워드 */
+.bb-tags{position:absolute;top:22px;right:5%;left:62%;margin:0;text-align:right;font-size:10px;font-weight:600;line-height:1.6;letter-spacing:.02em;color:#cfcfcf}
 
 /* 오른쪽 */
 .bb-r{grid-column:2;padding:110px 9% 40px 0;position:relative;z-index:1}
-.bb-dots{display:block;font-style:normal;font-size:7px;letter-spacing:2px;margin-bottom:9px}
-.bb-kw{margin:0 0 12px;font-size:9.5px;line-height:1.6;color:#bdbdbd;letter-spacing:.01em}
-.bb-nm{margin:0 0 12px;font-size:44px;font-weight:800;line-height:1;letter-spacing:.01em;text-transform:uppercase}
+.bb-dotrow{display:flex;align-items:center;gap:10px;height:14px;margin-bottom:8px}
+.bb-dots{padding:0;border:0;background:none;color:#f2f2f2;font-size:7px;letter-spacing:2px;line-height:1;cursor:pointer}
+.bb-dots:hover{color:#fff}
+.bb-noah{font-size:10.5px;font-weight:700;letter-spacing:.12em;opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s;pointer-events:none}
+.bb-dotrow.open .bb-noah{opacity:1;transform:none}
+.bb-kw{margin:0 0 10px;font-size:10px;font-weight:600;line-height:1.6;color:#cfcfcf;letter-spacing:.02em}
+.bb-nm{margin:0 0 14px;font-family:"Carrion Sanctum",Montserrat,sans-serif;font-size:84px;font-weight:400;line-height:.85;letter-spacing:.02em}
 .bb-meta{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:700;letter-spacing:.08em}
 .bb-meta span+span::before{content:"";display:inline-block;width:1px;height:10px;margin:0 16px 0 0;background:#777;vertical-align:-1px}
 .bb-heart{margin-left:6px;padding:0;border:0;background:none;cursor:pointer;line-height:0}
@@ -36,22 +39,16 @@ html,body{margin:0;background:transparent}
 .bb-heart[aria-pressed="true"] svg{fill:var(--pri);stroke:var(--pri);animation:bbPop .4s ease}
 @keyframes bbPop{40%{transform:scale(1.35)}}
 
-/* 의상 드롭다운 · 프롬프트 복사 */
-.bb-act{display:flex;align-items:center;gap:16px;margin:38px 0 34px}
-.bb-dd{position:relative}
-.bb-ddb{display:flex;align-items:center;gap:12px;padding:8px 11px;border:1.5px solid #f2f2f2;background:none;color:#f2f2f2;font:inherit;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.bb-ddb i{font-style:normal;font-size:8px;transition:transform .2s}
-.bb-dd.open .bb-ddb i{transform:rotate(180deg)}
-.bb-ddl{position:absolute;left:0;top:calc(100% + 6px);z-index:5;min-width:100%;margin:0;padding:5px;list-style:none;background:#0b0b0b;border:1px solid #444;
-  box-shadow:0 10px 24px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(-4px);transition:.18s}
-.bb-dd.open .bb-ddl{opacity:1;visibility:visible;transform:none}
-.bb-ddl li{display:flex;align-items:center;gap:9px;padding:5px 12px 5px 5px;font-size:11.5px;white-space:nowrap;color:#ccc;cursor:pointer}
-.bb-ddl li img{width:26px;height:26px;object-fit:cover;border-radius:50%;background:#222}
-.bb-ddl li:hover,.bb-ddl li.on{background:#1c1c1c;color:#fff}
-.bb-ddl li.on span::after{content:" ✓";color:var(--pri)}
-.bb-cp{padding:0;border:0;background:none;color:#cfcfcf;font:inherit;font-size:10px;font-weight:700;letter-spacing:.06em;cursor:pointer;line-height:1.5;text-align:left}
-.bb-cp small{display:block;font-size:9px;font-weight:400;color:#888;letter-spacing:.02em}
+/* 프롬프트 복사 · 의상 목록 */
+.bb-wear{margin:34px 0 26px}
+.bb-cp{display:block;margin:0 0 9px;padding:0;border:0;background:none;color:#9a9a9a;font:inherit;font-size:11px;letter-spacing:.02em;cursor:pointer}
 .bb-cp:hover{color:#fff}
+.bb-faces{display:flex;align-items:center;gap:7px}
+.bb-th{padding:0;border:1px solid transparent;border-radius:6px;background:none;cursor:pointer;line-height:0;opacity:.45;transition:opacity .2s,border-color .2s}
+.bb-th img{width:38px;height:38px;object-fit:cover;border-radius:5px}
+.bb-th:hover{opacity:.8}
+.bb-th.on{opacity:1;border-color:#555}
+.bb-thn{margin-left:8px;font-size:11px;color:#9a9a9a}
 
 /* 가로 사진 4장 */
 .bb-gal{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
@@ -65,19 +62,19 @@ html,body{margin:0;background:transparent}
 @media(max-width:820px){
   .bb{padding:40px 16px 48px}
   .bb-r{padding:96px 6% 32px 0}
-  .bb-nm{font-size:34px}
-  .bb-nav{gap:18px}
+  .bb-nm{font-size:70px}
 }
 @media(max-width:640px){
   .bb{padding:20px 10px 40px}
   .bb-card{grid-template-columns:1fr;min-height:0}
   .bb-l{height:400px;min-height:0}
   .bb-full{left:10%;width:90%;height:100%}
-  .bb-no{top:300px;left:18px;font-size:22px}
+  .bb-no{top:290px;left:18px;font-size:32px}
   .bb-by{bottom:auto;top:408px;left:18px}
-  .bb-nav{position:static;grid-row:1;justify-content:flex-end;padding:16px 16px 0;flex-wrap:wrap;gap:6px 18px}
+  .bb-tags{position:static;grid-row:1;padding:16px 16px 0}
   .bb-l{grid-row:2}
   .bb-r{grid-row:3;grid-column:1;padding:22px 18px 26px}
-  .bb-nm{font-size:32px}
-  .bb-act{margin:26px 0 24px}
+  .bb-nm{font-size:66px}
+  .bb-wear{margin:24px 0 22px}
+  .bb-th img{width:34px;height:34px}
 }

@@ -10,8 +10,7 @@
   var root = document.querySelector('.bb');
   if (!root) return;
   var fulls = root.querySelectorAll('.bb-full');
-  var items = root.querySelectorAll('.bb-ddl li');
-  var dd = root.querySelector('.bb-dd');
+  var items = root.querySelectorAll('.bb-th');
   var total = items.length;
   var cur = 0;
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -20,24 +19,20 @@
   function pick(n) {
     cur = n;
     fulls.forEach(function (im) { im.classList.toggle('on', +im.dataset.n === n); });
-    items.forEach(function (li) { li.classList.toggle('on', +li.dataset.n === n); });
-    var idx = [].indexOf.call(items, root.querySelector('.bb-ddl li[data-n="' + n + '"]'));
+    var idx = 0;
+    items.forEach(function (b, i) { var on = +b.dataset.n === n; b.classList.toggle('on', on); if (on) idx = i; });
     root.querySelector('.bb-no .cur').textContent = pad(idx + 1);
-    var nm = root.querySelector('.bb-ddl li[data-n="' + n + '"] span');
-    root.querySelector('.bb-cpn').textContent = nm ? nm.textContent : '';
+    var im = items[idx].querySelector('img');
+    root.querySelector('.bb-thn').textContent = im ? im.alt : '';
   }
+  items.forEach(function (b) { b.addEventListener('click', function () { pick(+b.dataset.n); }); });
 
-  // 드롭다운
-  var ddb = root.querySelector('.bb-ddb');
-  ddb.addEventListener('click', function (e) {
-    e.stopPropagation();
-    var o = dd.classList.toggle('open');
-    ddb.setAttribute('aria-expanded', o);
+  // 점 세 개 → 옆에 Noah
+  var dots = root.querySelector('.bb-dots');
+  dots.addEventListener('click', function () {
+    var o = dots.parentNode.classList.toggle('open');
+    dots.setAttribute('aria-expanded', o);
   });
-  items.forEach(function (li) {
-    li.addEventListener('click', function () { pick(+li.dataset.n); dd.classList.remove('open'); ddb.setAttribute('aria-expanded', 'false'); });
-  });
-  document.addEventListener('click', function () { dd.classList.remove('open'); ddb.setAttribute('aria-expanded', 'false'); });
 
   // 하트 (보는 사람 기기에 저장)
   var heart = root.querySelector('.bb-heart'), KEY = 'bb-heart-' + location.pathname;
