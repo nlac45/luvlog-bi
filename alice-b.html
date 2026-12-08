@@ -1,111 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>비주</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="bi.css?v=9">
+<title>Biju — B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="bib.css?v=4">
 </head>
 <body>
-<div class="bip">
+<!-- B 모드 프로필 · 프롬프트는 A(alice.html)의 칸을 그대로 읽어 와서 씀 -->
+<div class="bb">
+<div class="bb-card">
 
-<!-- 왼쪽: 색 블록 + 전신 (PC만) · data-n 번호 = 의상 번호 (0 = 기본) -->
-<div class="bip-l">
-  <img class="bip-full bip-sw" data-n="0" src="images/alice-full-0.webp" alt="">
-  <img class="bip-full bip-sw" data-n="1" src="images/alice-full-1.webp" alt="">
-  <img class="bip-full bip-sw" data-n="2" src="images/alice-full-2.webp" alt="">
-  <img class="bip-full bip-sw" data-n="3" src="images/alice-full-3.webp" alt="">
-  <img class="bip-full bip-sw" data-n="4" src="images/alice-full-4.webp" alt="">
-</div>
+  <!-- 왼쪽: 전신 (의상마다 한 장) -->
+  <div class="bb-l">
+    <!-- 잔상: 캐릭터 뒤 십자가 -->
+    <span class="bb-ghost" aria-hidden="true"></span>
+    <img class="bb-full on" data-n="0" src="images/alice-full-0.webp" alt="">
+    <img class="bb-full" data-n="1" src="images/alice-full-1.webp" alt="">
+    <img class="bb-full" data-n="2" src="images/alice-full-2.webp" alt="">
+    <img class="bb-full" data-n="3" src="images/alice-full-3.webp" alt="">
+    <img class="bb-full" data-n="4" src="images/alice-full-4.webp" alt="">
+  </div>
+  <div class="bb-no"><b class="cur">01</b><b>/</b><sup class="tot">05</sup></div>
+  <p class="bb-by">@Noahsbn</p>
 
-<!-- 오른쪽: 정보 -->
-<div class="bip-r">
-  <p class="bip-cat">CHARACTER · Persona Char</p>
-  <div class="bip-top">
-    <h2 class="bip-nm">비주</h2>
-    <div class="bip-sub">
-      <span class="bip-en">O SoHyeon</span>
-      <p class="bip-ln">사랑했고 사랑했던 사랑을 할</p>
+  <!-- 오른쪽 위 -->
+  <p class="bb-tags">#Quick to fall in love #Gullible #Demanding #kissntell</p>
+
+  <!-- 오른쪽 -->
+  <div class="bb-r">
+    <div class="bb-dotrow"><button type="button" class="bb-dots" aria-expanded="false" aria-label="더 보기">●●●</button><span class="bb-noah">Noah</span></div>
+    <p class="bb-kw">Loved Love Loving</p>
+    <h1 class="bb-nm">Biju</h1>
+    <div class="bb-meta">
+      <span>23age</span><span>8/16</span><span>AB</span>
+      <button type="button" class="bb-heart" aria-label="좋아요" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
     </div>
-  </div>
-  <!-- 두상(클로즈업): 모든 의상 공통 -->
-  <img class="bip-head" src="images/alice-head-0.webp" alt="">
-  <blockquote class="bip-q">"오늘도 좋은 하루를 보내자"</blockquote>
 
-  <dl class="bip-info">
-    <div><dt>나이</dt><dd>23세</dd></div>
-    <div><dt>생일</dt><dd>8월 16일</dd></div>
-    <div><dt>♥</dt><dd>토마토 마라탕</dd></div>
-    <div><dt>소속</dt><dd><span class="bip-bar" aria-label="비공개"></span></dd></div>
-  </dl>
+    <!-- 프롬프트 복사 · 의상 목록 (0 = 기본) -->
+    <div class="bb-wear">
+      <button type="button" class="bb-cp">⧉ 외관 + 의상 프롬프트 복사</button>
+      <div class="bb-faces">
+        <button type="button" class="bb-th on" data-n="0"><img src="images/alice-thumb-0.webp" alt="기본"></button>
+        <button type="button" class="bb-th" data-n="1"><img src="images/alice-thumb-1.webp" alt="春夏"></button>
+        <button type="button" class="bb-th" data-n="2"><img src="images/alice-thumb-2.webp" alt="秋冬"></button>
+        <button type="button" class="bb-th" data-n="3"><img src="images/alice-thumb-3.webp" alt="파티"></button>
+        <button type="button" class="bb-th" data-n="4"><img src="images/alice-thumb-4.webp" alt="일녀"></button>
+        <span class="bb-thn">기본</span>
+      </div>
+    </div>
 
-  <div class="bip-row">
-    <span class="bip-k">KEYWORD</span>
-    <p class="bip-kw"><span><em>#</em>금사빠</span><span><em>#</em>갈대</span><span><em>#</em>와가마마</span><span><em>#</em>kissntell</span></p>
-  </div>
-
-  <!-- 프롬프트: 외관(기본) · 의상마다 외관이 다르면 data-n 붙은 외관 칸 추가 · 아래 = 고른 의상 (비워 두면 외관만 복사) -->
-  <div class="bip-row">
-    <span class="bip-k">PROMPT</span>
-    <div>
-<textarea class="bip-pr bip-pa" readonly>girl, 23age, beautiful face, small breasts::, pale skin, mole on cheek, 3::chocolate hair, bob wavy chocolate hair, loosely tucked bangs, swept bangs::, braided bangs with maroon ribbon, middle hair, -2::hair behind ears::, 2::maroon eyes, half-closed maroon tsurime eyes::, softly smile,</textarea>
-<textarea class="bip-pr bip-pa bip-sw" data-n="1" readonly>girl, 23age, beautiful face, small breasts::, pale skin, mole on cheek, 3::chocolate hair, bob wavy chocolate hair, one side up, loosely tucked bangs, swept bangs::, braided bangs with maroon ribbon, middle hair, -2::hair behind ears::, 2::maroon eyes, half-closed maroon tsurime eyes::, softly smile,</textarea>
-<textarea class="bip-pr bip-po bip-sw" data-n="0" readonly placeholder="의상 프롬프트">white shirt, white blouse, collared shirt, frilled collar, long sleeves, puffy sleeves, bishop sleeves, buttoned cuffs, long cuffs, cuff buttons, 
-black necktie, thin necktie, 
-black vest, glossy vest, shiny leather, leather vest, fitted vest, long vest, corset vest, v-neck vest, buttons, seams, vest over shirt, 
-black belt, waist belt, gold buckle, small buckle, 
-black shorts, high-waist shorts, short shorts, vest romper, one-piece, 
-plaid frills, red plaid, plaid ruffle hem, frilled hem peeking out, ruffles under shorts, 
-black pantyhose, opaque pantyhose, 
-black boots, thigh boots, thigh-high boots, over-the-knee boots, lace-up boots, leather boots, glossy boots, 
-gothic, victorian inspired, dark academia, black and white, elegant</textarea>
-<textarea class="bip-pr bip-po bip-sw" data-n="1" readonly placeholder="의상 프롬프트">grey hoodie, striped hoodie, grey and black stripes, horizontal stripes, thin stripes, zip-up hoodie, half-zipped, hood down, thin fabric, lightweight hoodie, fitted hoodie, long sleeves, side pockets, 
-white camisole, lace trim, lace neckline, polka dot camisole, square neckline, camisole under hoodie, 
-layered necklaces, gold necklace, thin necklace, heart pendant, ring, 
-white pants, wide leg pants, baggy pants, cotton pants, 
-tote bag, white bag, canvas bag, shoulder bag, 
-casual, soft style, korean fashion, grey and white, layered clothes</textarea>
-<textarea class="bip-pr bip-po bip-sw" data-n="2" readonly placeholder="의상 프롬프트">black shirt, black top, fitted top, long sleeves, plaid trim, plaid ruffle hem, peplum hem, plaid cuffs, flared cuffs, ruffled cuffs, layered look, 
-plaid scarf, neck scarf, plaid ribbon, scarf bow, long ribbon, ribbon tie, choker scarf, 
-layered necklaces, silver chain, chain necklace, star pendant, star necklace, 
-brown pants, wide leg pants, baggy pants, long pants, 
-black shoes, platform shoes, chunky shoes, studded shoes, mary janes, 
-shoulder bag, white bag, canvas bag, grommets, eyelets, strap details, 
-star hair ornament, hairclip, 
-black and brown, grunge, y2k, street fashion, japanese street fashion, layered clothes</textarea>
-<textarea class="bip-pr bip-po bip-sw" data-n="3" readonly placeholder="의상 프롬프트">green shirt, mint green top, pastel green, satin top, silky fabric, sleeveless top, 
-asymmetrical neckline, one-shoulder ruffle, draped neckline, cowl neck, ruched top, gathered side, 
-shoulder bow, sheer bow, chiffon bow, cutout, shoulder cutout, gold ring, gold hardware, 
-white skirt, polka dot skirt, black polka dots, mini skirt, skort, a-line skirt, 
-wristwatch, silver watch, 
-holding bag, pink bag, woven bag, tote bag, 
-elegant, feminine, summer outfit, pastel colors, chic</textarea>
-<textarea class="bip-pr bip-po bip-sw" data-n="4" readonly placeholder="의상 프롬프트">kimono, black kimono, furisode, long sleeves, wide sleeves, very long sleeves, 
-floral print, lily print, white lily, large flower pattern, gold accents, gold outline, damask pattern, jacquard, 
-red lining, red inner layer, red hem, red sleeve edge, 
-white collar, white juban, layered collar, 
-obi, white obi, floral obi, grey peony pattern, 
-obijime, red sash, burgundy sash, lace sash, large bow, ribbon bow, obi ribbon, burgundy flower ornament, 
-tabi, white tabi, zouri, white sandals, 
-japanese clothes, traditional clothes, elegant, black and white, red accents</textarea>
+    <!-- 가로 사진 4장: src 에 사진 주소 넣기 (비워 두면 빈 칸) -->
+    <div class="bb-gal">
+      <figure><img src="" alt=""></figure>
+      <figure><img src="" alt=""></figure>
+      <figure><img src="" alt=""></figure>
+      <figure><img src="" alt=""></figure>
     </div>
   </div>
 
-  <div class="bip-foot">
-    <a class="bip-tab" href="페어 리스트 주소" target="_blank" rel="noopener">페어 리스트 →</a>
-    <button type="button" class="bip-cp"><span class="a">⧉ 외관 프롬프트 복사</span><span class="b">⧉ 외관 + 의상 프롬프트 복사</span></button>
-    <!-- 의상 썸네일 (0 = 기본) -->
-    <div class="bip-faces">
-      <label class="bip-th" data-n="0"><input type="radio" name="bip-alice-b" checked><img src="images/alice-thumb-0.webp" alt=""><span>기본</span></label>
-      <label class="bip-th" data-n="1"><input type="radio" name="bip-alice-b"><img src="images/alice-thumb-1.webp" alt=""><span>春夏</span></label>
-      <label class="bip-th" data-n="2"><input type="radio" name="bip-alice-b"><img src="images/alice-thumb-2.webp" alt=""><span>秋冬</span></label>
-      <label class="bip-th" data-n="3"><input type="radio" name="bip-alice-b"><img src="images/alice-thumb-3.webp" alt=""><span>파티</span></label>
-      <label class="bip-th" data-n="4"><input type="radio" name="bip-alice-b"><img src="images/alice-thumb-4.webp" alt=""><span>일녀</span></label>
-    </div>
-  </div>
 </div>
 </div>
-<script src="bi.js?v=9"></script>
+<script src="bib.js?v=2"></script>
 </body>
 </html>
