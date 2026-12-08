@@ -77,13 +77,17 @@
   font-weight: 600;
   letter-spacing: .12em;
 }
-.pf-list[data-cat="^ㅅ^"] .pf-mt b::first-letter { font-size: 1.35em; color: var(--pri); }
+.pf-list[data-cat="^ㅅ^"] .pf-mt b::first-letter { font-size: 20px; color: var(--pri); }
 .pf-list[data-cat="^ㅅ^"] .pf-ln,
 .pf-list[data-cat="^ㅅ^"] .pf-tg { display: none; }
+
+.pf-list[data-cat="^ㅅ^"] .pf-mt b::before{ content: var(--nm,""); font-size: 15px; }
 
 @media (max-width: 640px) {
   .pf-list[data-cat="^ㅅ^"] { --d: 150px; --g: 5px; padding: 20px calc(var(--d) / 2) 0 16px; }
   .pf-list[data-cat="^ㅅ^"] .pf-mt b { font-size: 12.5px; }
+  .pf-list[data-cat="^ㅅ^"] .pf-mt b::before { font-size: 12.5px; }
+  .pf-list[data-cat="^ㅅ^"] .pf-mt b::first-letter { font-size: 17px; }
 }
 
 /* 목록 위 태그 바: 「전체」만 남기기 */
@@ -95,3 +99,8 @@
 /* B 모드 목록 표지 (글마다 한 줄씩: data-id = 글 주소 끝부분) */
 .pf-list[data-cat="^ㅅ^"] .pf-it[data-id="261206-1"] .pf-th{background:#fff url(https://nlac45.github.io/luvlog-bi/images/cover-b.webp) center/cover no-repeat}
 .pf-list[data-cat="^ㅅ^"] .pf-it[data-id="261206-1"] .pf-th img{visibility:hidden}
+
+/* B 모드 이름: 목록 · 글 위 이름 줄 (글마다 두 줄씩) */
+#pf-bar > b::before{content:var(--nm,"");font-size:16px}
+.pf-list[data-cat="^ㅅ^"] .pf-it[data-id="261206-1"] .pf-mt b{--nm:"Biju";font-size:0}
+#pf-bar:has(~ .post iframe[src*="alice-b.html"]) > b{--nm:"Biju";font-size:0}
