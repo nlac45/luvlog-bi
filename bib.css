@@ -14,6 +14,11 @@ html,body{margin:0;background:transparent}
   opacity:0;transition:opacity .45s ease,transform .45s ease;transform:translateX(-10px);pointer-events:none}
 .bb-full.on{opacity:1;transform:none}
 
+/* 잔상: 캐릭터 뒤 십자가 — 흐릿하게 두 겹 */
+.bb-ghost{position:absolute;left:50%;top:-30px;width:58%;height:100%;pointer-events:none;
+  background:url(images/cross.webp) center top/contain no-repeat;opacity:.2}
+.bb-ghost::after{content:"";position:absolute;inset:0;background:inherit;transform:translate(18px,10px) scale(1.04);opacity:.45;filter:blur(3px)}
+
 /* 의상 번호 */
 .bb-no{position:absolute;left:4.2%;top:43%;display:flex;align-items:flex-start;gap:2px;padding-top:10px;font-family:"Carrion Sanctum",Montserrat,sans-serif;font-weight:400;font-size:40px;line-height:1;letter-spacing:.02em;z-index:2}
 .bb-no::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;background:#f2f2f2}
@@ -69,6 +74,7 @@ html,body{margin:0;background:transparent}
   .bb-card{grid-template-columns:1fr;min-height:0}
   .bb-l{height:400px;min-height:0}
   .bb-full{left:10%;width:90%;height:100%}
+  .bb-ghost{left:48%;width:50%;top:-10px;height:90%}
   .bb-no{top:290px;left:18px;font-size:32px}
   .bb-by{bottom:auto;top:408px;left:18px}
   .bb-tags{position:static;grid-row:1;padding:16px 16px 0}
