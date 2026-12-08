@@ -111,12 +111,12 @@
 #list-view:has(.pf-list[data-cat="^ㅅ^"]) #v-label{display:block;width:78px;height:80px;margin:0;font-size:0;letter-spacing:0;color:transparent;background:url(https://nlac45.github.io/luvlog-bi/images/lamb.webp) left bottom/contain no-repeat}
 
 /* 카테고리 바: 글씨 크게 · 자간 좁게 · 고른 칸 옆 세로선 없애기 */
-#catbar a{font-size:15px !important;letter-spacing:.06em !important;text-indent:.06em !important}
-#catbar a.on,#catbar a:hover{border-left-color:transparent !important;border-right-color:transparent !important;box-shadow:none !important}
-#catbar a.on::before,#catbar a.on::after{display:none !important}
+html body #catbar#catbar#catbar a:not(.pillimg){font-size:15px !important;letter-spacing:.06em !important;text-indent:.06em !important}
+html body #catbar#catbar#catbar a:is(.on,:hover){border-color:transparent !important;box-shadow:none !important;text-decoration:none !important;background-image:none !important;outline:none !important}
+html body #catbar#catbar#catbar a.on::before,html body #catbar#catbar#catbar a.on::after{display:none !important}
 @media(max-width:640px){
   #list-view:has(.pf-list[data-cat="^ㅅ^"]) #v-label{width:58px;height:60px}
-  #catbar a{font-size:13px !important}
+  html body #catbar#catbar#catbar a:not(.pillimg){font-size:13px !important}
 }
 
 /* 본문: B 프로필만 */
