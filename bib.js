@@ -9,6 +9,16 @@
 
   var root = document.querySelector('.bb');
   if (!root) return;
+
+  // 넓은 화면: 1000px 시안 비율 그대로 화면 폭에 맞춰 확대
+  var BASE = 1000;
+  function fit() {
+    var w = document.documentElement.clientWidth;
+    root.style.zoom = w > BASE ? (w / BASE).toFixed(4) : '';
+    report();
+  }
+  fit();
+  window.addEventListener('resize', fit);
   var fulls = root.querySelectorAll('.bb-full');
   var items = root.querySelectorAll('.bb-th');
   var total = items.length;
