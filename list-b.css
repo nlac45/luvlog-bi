@@ -145,3 +145,38 @@ html body #board.cols{grid-template-columns:minmax(0,1fr) !important}
 #pf-bar > b::before{content:var(--nm,"");font-size:16px}
 .pf-list[data-cat="^ㅅ^"] .pf-it[data-id="261206-1"] .pf-mt b{--nm:"Biju";font-size:0}
 #pf-bar:has(~ .post iframe[src*="alice-b.html"]) > b{--nm:"Biju";font-size:0}
+
+/* (직접 추가) 넓은 화면 전체 축소 */
+@media (min-width: 961px) {
+  .wrap {
+    width: 1320px !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+  }
+
+  /* ① 계산식을 지원하는 브라우저: 화면 폭에 맞춰 정확히 75% 느낌 */
+  @supports (zoom: tan(atan2(100vw, 1760px))) {
+    .wrap { zoom: tan(atan2(100vw, 1760px)); }
+  }
+
+  /* ② 지원하지 않는 브라우저(삼성 인터넷 등): 화면 폭별 고정값 */
+  @supports not (zoom: tan(atan2(100vw, 1760px))) {
+    .wrap { zoom: 1; }
+    @media (max-width: 1600px) { .wrap { zoom: .85; } }
+    @media (max-width: 1400px) { .wrap { zoom: .75; } }
+    @media (max-width: 1200px) { .wrap { zoom: .65; } }
+    @media (max-width: 1000px) { .wrap { zoom: .55; } }
+  }
+
+  html, body { overflow-x: hidden; }
+}
+
+/* 테마 바꿀 때 카테고리 튀지 않게 */
+@keyframes pgfadeStill{from{opacity:0}to{opacity:1}}
+html body #view-page#view-page{animation-name:pgfadeStill !important}
+html body:is(.mode-soft,.mode-soft-out,.mfxb-blur,.mfxb-flip,.mfxb-glitch) .wrap,
+html body:is(.mode-soft,.mode-soft-out,.mfxb-blur,.mfxb-flip,.mfxb-glitch) #view-page{
+  filter:none !important;
+  transform:none !important;
+  animation:none !important;
+}
