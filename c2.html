@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>새 캐릭터</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="bi.css?v=9">
+</head>
+<body>
+<div class="bip">
+
+<!-- 왼쪽: 색 블록 + 전신 (PC만) · data-n 번호 = 의상 번호 (0 = 기본) -->
+<div class="bip-l">
+  <img class="bip-full bip-sw" data-n="0" src="images/c2-full-0.webp" alt="">
+</div>
+
+<!-- 오른쪽: 정보 -->
+<div class="bip-r">
+  <p class="bip-cat">CHARACTER · Persona Char</p>
+  <div class="bip-top">
+    <h2 class="bip-nm">이름</h2>
+    <div class="bip-sub">
+      <span class="bip-en">English Name</span>
+      <p class="bip-ln">한 줄 소개</p>
+    </div>
+  </div>
+  <!-- 두상(클로즈업): 모든 의상 공통 -->
+  <img class="bip-head" src="images/c2-head-0.webp" alt="">
+  <blockquote class="bip-q">"대사 한 줄"</blockquote>
+
+  <dl class="bip-info">
+    <div><dt>나이</dt><dd>—</dd></div>
+    <div><dt>생일</dt><dd>—</dd></div>
+    <div><dt>♥</dt><dd>—</dd></div>
+    <div><dt>소속</dt><dd><span class="bip-bar" aria-label="비공개"></span></dd></div>
+  </dl>
+
+  <div class="bip-row">
+    <span class="bip-k">KEYWORD</span>
+    <p class="bip-kw"><span><em>#</em>키워드</span><span><em>#</em>키워드</span></p>
+  </div>
+
+  <!-- 프롬프트: 외관(기본) · 의상마다 외관이 다르면 data-n 붙은 외관 칸 추가 · 아래 = 고른 의상 (비워 두면 외관만 복사) -->
+  <div class="bip-row">
+    <span class="bip-k">PROMPT</span>
+    <div>
+<textarea class="bip-pr bip-pa" readonly>외관 프롬프트</textarea>
+<textarea class="bip-pr bip-po bip-sw" data-n="0" readonly placeholder="의상 프롬프트">의상 프롬프트</textarea>
+    </div>
+  </div>
+
+  <div class="bip-foot">
+    <a class="bip-tab" href="페어 리스트 주소" target="_blank" rel="noopener">페어 리스트 →</a>
+    <button type="button" class="bip-cp"><span class="a">⧉ 외관 프롬프트 복사</span><span class="b">⧉ 외관 + 의상 프롬프트 복사</span></button>
+    <!-- 의상 썸네일 (0 = 기본) -->
+    <div class="bip-faces">
+      <label class="bip-th" data-n="0"><input type="radio" name="bip-c2" checked><img src="images/c2-thumb-0.webp" alt=""><span>기본</span></label>
+    </div>
+  </div>
+</div>
+</div>
+<script src="bi.js?v=9"></script>
+</body>
+</html>
